@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year 🎆</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fireworks Library -->
+  <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 2.6em;
+      margin-top: 40px;
+    }
+    p {
+      font-size: 1.1em;
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 1.7;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      opacity: 0.85;
+    }
+
+    /* Start button for music (Instagram-friendly) */
+    .start-btn {
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>🎆 Happy New Year 2025 🎆</h1>
+
+  <p>
+    We really made it through this year 💙  
+    Every laugh, every struggle, every random moment —
+    I’m grateful for all of it because you were part of it.
+    Here’s to more memories, more success, and more happiness ahead ✨
+  </p>
+
+  <button class="start-btn" onclick="startExperience()">🎶 Tap to Start the Surprise</button>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+    <img src="https://images.unsplash.com/photo-1548690596-f172a04a6d58">
+  </div>
+
+  <footer>
+    Made with ❤️ just for you
+  </footer>
+
+  <script>
+    const container = document.body;
+    const fireworks = new Fireworks.default(container, {
+      autoresize: true,
+      opacity: 0.5,
+      acceleration: 1.05,
+      friction: 0.98,
+      gravity: 1.5,
+      particles: 90,
+      traceLength: 3,
+      traceSpeed: 10,
+      explosion: 5,
+      intensity: 30,
+      flickering: 50,
+      lineStyle: 'round',
+      hue: { min: 0, max: 360 },
+      delay: { min: 30, max: 60 }
+    });
+
+    function startExperience() {
+      document.getElementById("bgMusic").play();
+      fireworks.start();
+    }
+  </script>
+
+</body>
+</html>
